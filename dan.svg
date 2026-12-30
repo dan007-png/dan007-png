@@ -8,10 +8,6 @@
       <stop offset="0%" stop-color="#010a04" stop-opacity=".55"/>
       <stop offset="26%" stop-color="#010a04" stop-opacity="0"/>
       <stop offset="58%" stop-color="#010a04" stop-opacity=".18"/>
-      <stop offset="100%" stop-color="#010a04" stop-opacity=".88"/>
-    </linearGradient>
-    <radialGradient id="vig" cx="50%" cy="42%" r="78%">
-      <stop offset="58%" stop-color="#000000" stop-opacity="0"/>
       <stop offset="100%" stop-color="#000000" stop-opacity=".62"/>
     </radialGradient>
     <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
@@ -157,11 +153,6 @@
 
       <!-- left column: whoami -->
       <g opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.12;1" dur="1.2s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 14;0 14;0 0" keyTimes="0;0.12;1" dur="1.2s" fill="freeze"/>
-        <text x="92" y="132" font-size="14"><tspan fill="#39ff14" font-weight="bold">$</tspan><tspan fill="#eaffea" dx="7">whoami</tspan></text>
-        <text x="90" y="188" font-size="54" font-weight="bold" letter-spacing="1"
-              fill="#f8fff8" filter="url(#soft)">DANIEL</text>
-        <text x="90" y="242" font-size="54" font-weight="bold" letter-spacing="1"
-              fill="#f8fff8" filter="url(#soft)">LUCENA</text>
         <text x="92" y="272" font-size="14" letter-spacing="2.6" class="green">DESENVOLVEDOR DE SOFTWARES</text>
       </g>
       <g opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.24;1" dur="1.2s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 14;0 14;0 0" keyTimes="0;0.24;1" dur="1.2s" fill="freeze"/>
