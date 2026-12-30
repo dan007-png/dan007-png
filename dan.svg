@@ -190,7 +190,6 @@
         <animate attributeName="opacity" values="0;0;1" keyTimes="0;.18;1" dur="1.2s" fill="freeze"/>
         <text x="604" y="132" font-size="14"><tspan fill="#39ff14" font-weight="bold">$</tspan><tspan fill="#eaffea" dx="7">ls ~/</tspan></text>
         <text x="604" y="160" font-size="13.5"><tspan fill="#39ff14" font-weight="bold">stack/</tspan><tspan fill="#eaffea" dx="14">foco.txt</tspan><tspan fill="#eaffea" dx="14">contato.txt</tspan></text>
-        <text x="604" y="496" font-size="12" letter-spacing="1.6" fill="#4d7a52">SINAL DO FUNDO: DESSINTONIZADO</text>
       </g>
 
       <!-- popup terminals: a different place every time, 4s each, one maximizes -->
