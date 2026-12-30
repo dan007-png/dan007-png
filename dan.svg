@@ -1,1185 +1,281 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="1180"
-    height="560"
-    viewBox="0 0 1180 560"
-    preserveAspectRatio="xMidYMid meet"
-    font-family="Consolas, 'Courier New', monospace"
->
-
-    <!-- =========================================================
-         DEFINITIONS
-         ========================================================= -->
-
-    <defs>
-
-        <!-- Background -->
-        <radialGradient id="bg" cx="50%" cy="45%" r="75%">
-            <stop offset="0%" stop-color="#07151b"/>
-            <stop offset="45%" stop-color="#050b10"/>
-            <stop offset="100%" stop-color="#020408"/>
-        </radialGradient>
-
-        <!-- Cyan hologram -->
-        <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#00f0ff"/>
-            <stop offset="50%" stop-color="#39d9ff"/>
-            <stop offset="100%" stop-color="#00a8c7"/>
-        </linearGradient>
-
-        <!-- Border -->
-        <linearGradient id="border" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#00f0ff" stop-opacity=".55"/>
-            <stop offset="35%" stop-color="#00f0ff" stop-opacity=".08"/>
-            <stop offset="70%" stop-color="#ff007f" stop-opacity=".08"/>
-            <stop offset="100%" stop-color="#00f0ff" stop-opacity=".4"/>
-        </linearGradient>
-
-        <!-- Hologram glow -->
-        <filter
-            id="holoGlow"
-            x="-30%"
-            y="-30%"
-            width="160%"
-            height="160%"
-        >
-
-            <feGaussianBlur
-                in="SourceGraphic"
-                stdDeviation="2"
-                result="blur"
-            />
-
-            <feColorMatrix
-                in="blur"
-                type="matrix"
-                values="
-                    0 0 0 0 0
-                    0 0 0 0 .8
-                    0 0 0 0 1
-                    0 0 0 .8 0
-                "
-                result="cyan"
-            />
-
-            <feMerge>
-                <feMergeNode in="cyan"/>
-                <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-
-        </filter>
-
-
-        <!-- Small text glow -->
-        <filter
-            id="textGlow"
-            x="-20%"
-            y="-20%"
-            width="140%"
-            height="140%"
-        >
-
-            <feGaussianBlur
-                in="SourceGraphic"
-                stdDeviation=".7"
-                result="blur"
-            />
-
-            <feMerge>
-                <feMergeNode in="blur"/>
-                <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-
-        </filter>
-
-
-        <!-- Particle glow -->
-        <filter id="particleGlow">
-
-            <feGaussianBlur
-                in="SourceGraphic"
-                stdDeviation="1.2"
-                result="blur"
-            />
-
-            <feMerge>
-                <feMergeNode in="blur"/>
-                <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-
-        </filter>
-
-
-        <!-- Scanlines -->
-        <pattern
-            id="scanlines"
-            width="100%"
-            height="7"
-            patternUnits="userSpaceOnUse"
-        >
-
-            <rect
-                x="0"
-                y="0"
-                width="100%"
-                height="1"
-                fill="#00f0ff"
-                opacity=".035"
-            />
-
-        </pattern>
-
-
-        <!-- Moving scan -->
-        <linearGradient
-            id="scanGradient"
-            x1="0"
-            y1="0"
-            x2="0"
-            y2="1"
-        >
-
-            <stop
-                offset="0%"
-                stop-color="#00f0ff"
-                stop-opacity="0"
-            />
-
-            <stop
-                offset="48%"
-                stop-color="#00f0ff"
-                stop-opacity=".02"
-            />
-
-            <stop
-                offset="50%"
-                stop-color="#00f0ff"
-                stop-opacity=".20"
-            />
-
-            <stop
-                offset="52%"
-                stop-color="#00f0ff"
-                stop-opacity=".02"
-            />
-
-            <stop
-                offset="100%"
-                stop-color="#00f0ff"
-                stop-opacity="0"
-            />
-
-        </linearGradient>
-
-
-        <!-- ASCII clipping -->
-        <clipPath id="asciiClip">
-
-            <rect
-                x="55"
-                y="72"
-                width="1070"
-                height="420"
-                rx="16"
-            />
-
-        </clipPath>
-
-
-        <!-- Content clipping -->
-        <clipPath id="contentClip">
-
-            <rect
-                x="42"
-                y="42"
-                width="1096"
-                height="476"
-                rx="15"
-            />
-
-        </clipPath>
-
-
-        <!-- =====================================================
-             CSS
-             ===================================================== -->
-
-        <style>
-
-            .ascii {
-                fill: #00f0ff;
-                font-size: 15px;
-                letter-spacing: 0;
-            }
-
-            .key {
-                fill: #5EEAD4;
-                font-weight: 600;
-            }
-
-            .value {
-                fill: #E5E7EB;
-            }
-
-            .muted {
-                fill: #526171;
-            }
-
-            .dim {
-                fill: #334155;
-            }
-
-            .cyan {
-                fill: #00F0FF;
-            }
-
-            .pink {
-                fill: #FF007F;
-            }
-
-            .green {
-                fill: #39FF14;
-            }
-
-            .section {
-                fill: #FF007F;
-                font-size: 11px;
-                font-weight: bold;
-                letter-spacing: 1.5px;
-            }
-
-            .label {
-                fill: #5EEAD4;
-                font-size: 11px;
-                font-weight: 600;
-            }
-
-            .data {
-                fill: #E5E7EB;
-                font-size: 11px;
-            }
-
-            .tiny {
-                fill: #475569;
-                font-size: 9px;
-                letter-spacing: 1.3px;
-            }
-
-            text,
-            tspan {
-                white-space: pre;
-            }
-
-        </style>
-
-    </defs>
-
-
-    <!-- =========================================================
-         TERMINAL BACKGROUND
-         ========================================================= -->
-
-    <rect
-        x="0"
-        y="0"
-        width="1180"
-        height="560"
-        rx="18"
-        fill="#020408"
-    />
-
-    <rect
-        x="1"
-        y="1"
-        width="1178"
-        height="558"
-        rx="17"
-        fill="url(#bg)"
-        stroke="url(#border)"
-        stroke-width="1.5"
-    />
-
-    <!-- Inner border -->
-
-    <rect
-        x="10"
-        y="10"
-        width="1160"
-        height="540"
-        rx="13"
-        fill="none"
-        stroke="#00f0ff"
-        stroke-width="1"
-        opacity=".035"
-    />
-
-
-    <!-- =========================================================
-         TERMINAL HEADER
-         ========================================================= -->
-
-    <g>
-
-        <circle
-            cx="27"
-            cy="27"
-            r="4"
-            fill="#39ff14"
-        >
-
-            <animate
-                attributeName="opacity"
-                values="1;.25;1;.55;1"
-                dur="2.8s"
-                repeatCount="indefinite"
-            />
-
-        </circle>
-
-
-        <text
-            x="40"
-            y="30"
-            class="tiny"
-        >
-            ONLINE
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560"
+     preserveAspectRatio="xMidYMid meet" font-family="Consolas, 'Courier New', monospace"
+     role="img" aria-label="Daniel Lucena, desenvolvedor de softwares">
+  <title>Daniel Lucena — Desenvolvedor de Softwares</title>
+  <defs>
+    <radialGradient id="bg" cx="32%" cy="42%" r="85%">
+      <stop offset="0%" stop-color="#081a22"/><stop offset="48%" stop-color="#050b10"/>
+      <stop offset="100%" stop-color="#020408"/>
+    </radialGradient>
+    <linearGradient id="border" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity=".55"/>
+      <stop offset="38%" stop-color="#00f0ff" stop-opacity=".08"/>
+      <stop offset="72%" stop-color="#ff007f" stop-opacity=".30"/>
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0"/>
+      <stop offset="82%" stop-color="#00f0ff" stop-opacity=".10"/>
+      <stop offset="98%" stop-color="#00f0ff" stop-opacity=".45"/>
+      <stop offset="100%" stop-color="#bffcff" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity=".8"/>
+      <stop offset="55%" stop-color="#ff007f" stop-opacity=".45"/>
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b"/>
+      <feColorMatrix in="b" type="matrix"
+        values="0 0 0 0 0  0 0 0 0 .85  0 0 0 0 1  0 0 0 .85 0" result="c"/>
+      <feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation=".8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="scan" width="100%" height="7" patternUnits="userSpaceOnUse">
+      <rect width="100%" height="1" fill="#00f0ff" opacity=".05"/>
+    </pattern>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#00f0ff" opacity=".07"/>
+    </pattern>
+    <clipPath id="chamber"><rect x="28" y="28" width="372" height="504" rx="18"/></clipPath>
+    <!-- Materialisation: the hologram is printed top-to-bottom, holds, glitches out, repeats -->
+    <clipPath id="reveal">
+      <rect x="28" y="28" width="372" height="504">
+        <animate attributeName="height" values="0;504;504;504;0" keyTimes="0;.12;.86;.93;1"
+                 dur="7s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+    <clipPath id="slice"><rect x="28" y="196" width="372" height="20"/></clipPath>
+    <!-- The portrait itself, defined once and reused for ghosts / glitch slice -->
+    <g id="portrait">
+      <g transform="translate(-100 78) scale(.62 .66)">
+        <text class="ascii" xml:space="preserve">
+<tspan x="-10" y="-30">                                                 .:  .::::.</tspan>
+<tspan x="-10" y="-21">                                                  .   .       .   ...-</tspan>
+<tspan x="-10" y="-12">                                               :. .::                .:</tspan>
+<tspan x="-10" y="-3">                                              :  -</tspan>
+<tspan x="-10" y="6">                                             :.::..         .</tspan>
+<tspan x="-10" y="15">                                            -.:. :      ..</tspan>
+<tspan x="-10" y="24">                                           --...:.   .            .. ..:...</tspan>
+<tspan x="-10" y="33">                                          -=.-----:.-::.. .::-+==+***+====---.</tspan>
+<tspan x="-10" y="42">                                         --:-# +**##%####+*+*%%%%%%%%#**+=====:</tspan>
+<tspan x="-10" y="51">                                         ==-%%*%@@@@@@%@@@@@@@@%%%%%%##*+==-=--:</tspan>
+<tspan x="-10" y="60">                                        :--%@@%@@@@@@@@@@@@@@@@%%%%%%##*+==-----:</tspan>
+<tspan x="-10" y="69">                                        .=#@@@@@@@@@@@@@@@@@@@@%%%%%%##*+=-------</tspan>
+<tspan x="-10" y="78">                                        .+@@@@@@@@@@@@@@@@@@@@%%%%%%%##*+=-------:</tspan>
+<tspan x="-10" y="87">                                       .:+@@@@@@@@@@@@@@@@@@@@%%%%%%###*+==-=----:.</tspan>
+<tspan x="-10" y="96">                                       .-*%@@@@@@@@@@@@@@@@@@@@%%%%%%##*+====----:.</tspan>
+<tspan x="-10" y="105">                                       :+#%@@@@@@@@@@@@@@@@@@@@@@@@%%##*++==--:::-:</tspan>
+<tspan x="-10" y="114">                                       -+#%@@@@@@@@@@@@@@@@@@@@@@@%%###*+++=-::::-:.</tspan>
+<tspan x="-10" y="123">                                       :=*%@@@@@@@@@@@@@@@@@@@@@@%%%%##****+=-:::--:</tspan>
+<tspan x="-10" y="132">                                        -+%@@@@@@@@%*#*#%@@@@@%%%##=:      :.:-::--:</tspan>
+<tspan x="-10" y="141">                                        -*@@@@*+=.    -=#%%%%%##*+=.     .:..  .---:</tspan>
+<tspan x="-10" y="150">                                        =*@@%*#%%#*+-..:-*#%@%%*=:      :: ..:..:--.</tspan>
+<tspan x="-10" y="159">                                        +*%@%%#*=: :    .-*@@@%*:     +=      ..:--.</tspan>
+<tspan x="-10" y="168">                                         #%@@%*-:%-   -.+%%@@@@#:    .#+  ..    .--:    .-</tspan>
+<tspan x="-10" y="177">                                     %@@%#%@@%#####*+--=*%%@@@@#:.  .:---........:-- :... .</tspan>
+<tspan x="-10" y="186">                                     :-%@@%@@@@@%%###***#@@@@@%#::.---=====----:.:--....:</tspan>
+<tspan x="-10" y="195">                                     +%@@@@@@@@@@@@@%%@@@@@@@@@#=::-=+*+++*+++=-::--..:.:.</tspan>
+<tspan x="-10" y="204">                                     *@@@#@@@@@@@@@@@@@@@@@@@@%%#=:-=+****+=++=-:---:  .: .</tspan>
+<tspan x="-10" y="213">                                     @%@%*@@@@@@@@@@@@@@@@@@@@@#*=-.:==+*+++=---:-=--   :.</tspan>
+<tspan x="-10" y="222">                                      %@##@@@@@@@@@@@@@@@@@@@%#*----.:=++++=--::--=.-   :.</tspan>
+<tspan x="-10" y="231">                                      @%%#@%@@@@@@@@@@@@@%--#+=.  ::..-=++=--:-::-:   ...</tspan>
+<tspan x="-10" y="240">                                       %%@@+@@@@@@@@@@@@@*:##+:   ....-=++=-:::---  :-..</tspan>
+<tspan x="-10" y="249">                                        @@@+@@@@@@@@@@@@@%%+###*. ..:-=+=+==:-:--- ::::</tspan>
+<tspan x="-10" y="258">                                         @@%#@@@@@@@@@@@@%++==*=-  .:=+====--::-:.  .</tspan>
+<tspan x="-10" y="267">                                            =%@@@@@@@@%#=--=-.++.    .-===---::..</tspan>
+<tspan x="-10" y="276">                                            :#%@@@@%****+**++#*-.:-: -  .:::::..</tspan>
+<tspan x="-10" y="285">                                            .+##@@@+-++#=-==:-..          ::.   .</tspan>
+<tspan x="-10" y="294">                                             :**#@%**= .=*****++=-.    :: ..</tspan>
+<tspan x="-10" y="303">                                              +*-*%**%@%#*****+=......:-::.</tspan>
+<tspan x="-10" y="312">                                              +:-+%#@@@%%%*=-....:..:::::</tspan>
+<tspan x="-10" y="321">                                                ::+%%%%%%##+=:..-.:.......      :</tspan>
+<tspan x="-10" y="330">                                                 :##+*#%%%%%#+--==-:.::.       .:</tspan>
+<tspan x="-10" y="339">                                                #..---%%@@@@@@##**==-:.       ..:</tspan>
+<tspan x="-10" y="348">                                                %%.   +*%%#%%%##+==-..        ..::</tspan>
+<tspan x="-10" y="357">                                                 @%.  :-:==+++=+--.          ....:</tspan>
+<tspan x="-10" y="366">                                                 %%#=     ..:               . ...:</tspan>
+<tspan x="-10" y="375">                                                 %%@@#                          .: .</tspan>
+<tspan x="-10" y="384">                                                 %%@@@%-                        .  ..</tspan>
+<tspan x="-10" y="393">                                                +%@@@%@%%%%#-</tspan>
+<tspan x="-10" y="402">                                                ++%@@%@%%%%%%+=-:.</tspan>
+<tspan x="-10" y="411">                                                + %%%@%%%%%%%#+=:.</tspan>
+<tspan x="-10" y="420">                                                + :%%%%@%%%###*-..      .</tspan>
+<tspan x="-10" y="429">                                               -*= -#%%%@%%%#*=::..    ...</tspan>
+<tspan x="-10" y="438">                                               -##. -%%@%%%%##+*+--.  .::</tspan>
+<tspan x="-10" y="447">                                               -##-  -%%%%%%%%#***=:  :-:.::</tspan>
+<tspan x="-10" y="456">                                                +*=   :*%%%%%##*+=-  :--.+-.</tspan>
+<tspan x="-10" y="465">                                                *+=+   .*####*++--:-:-=::::</tspan>
+<tspan x="-10" y="474">                                                #+   -  .+****+++=--=-</tspan>
+<tspan x="-10" y="483">                                                +    :=  .--=++++===      .</tspan>
+<tspan x="-10" y="492">                                                =          ..::-==-       .</tspan>
+<tspan x="-10" y="501">                                                +       :    .:-=+</tspan>
+<tspan x="-10" y="510">                                                =     +=      -=+-</tspan>
+<tspan x="-10" y="519">                                                    .--+-     :=*    .     .</tspan>
+<tspan x="-10" y="528">                                                 -. -=+-+     .-**:+.     :=</tspan>
+<tspan x="-10" y="537">                                                 :..-+#:=  .   .+*:       -</tspan>
+<tspan x="-10" y="546">                                                 :+:=++* .     .+#      .-</tspan>
+<tspan x="-10" y="555">                                                  +=-+=.+:.   . ++     .=:</tspan>
+<tspan x="-10" y="564">                                                  *-=---=+.    #       +*</tspan>
+<tspan x="-10" y="573">                                                  *:-+:==+ .  -       .+</tspan>
+<tspan x="-10" y="582">                                                  *: +#+=-..:      ::=-.</tspan>
+<tspan x="-10" y="591">                                                  =-:-*+:=-       -+*#-</tspan>
+<tspan x="-10" y="600">                                                  : --+=:      --. -+*</tspan>
         </text>
-
-
-        <text
-            x="590"
-            y="30"
-            text-anchor="middle"
-            fill="#334155"
-            font-size="9"
-            letter-spacing="3"
-        >
-            DANIEL_LUCENA // SYSTEM_PROFILE
-        </text>
-
-
-        <text
-            x="1150"
-            y="30"
-            text-anchor="end"
-            class="tiny"
-        >
-            0xD4N13L
-        </text>
-
+      </g>
     </g>
+    <style>
+      .ascii { fill: currentColor; font-size: 15px; }
+      text, tspan { white-space: pre; }
+      .tiny { fill:#5b6b7d; font-size:9.5px; letter-spacing:2.2px; }
+      .section { font-size:11px; font-weight:bold; letter-spacing:2px; }
+      .card { fill:#ffffff; fill-opacity:.028; stroke:#00f0ff; stroke-opacity:.13; }
+      .main { fill:#f1f5f9; font-size:16.5px; font-weight:600; }
+      .sub { fill:#94a3b8; font-size:13px; }
+      .cyan { fill:#00f0ff; } .pink { fill:#ff007f; } .green { fill:#39ff14; }
+    </style>
+  </defs>
 
+  <rect width="1180" height="560" rx="18" fill="#020408"/>
+  <rect x="1" y="1" width="1178" height="558" rx="17" fill="url(#bg)" stroke="url(#border)" stroke-width="1.5"/>
+  <rect x="420" y="28" width="732" height="504" fill="url(#dots)"/>
 
-    <!-- =========================================================
-         ASCII HOLOGRAPHIC BACKGROUND
-         ========================================================= -->
-
-    <g
-        clip-path="url(#asciiClip)"
-        opacity=".15"
-        filter="url(#holoGlow)"
-    >
-
-        <!-- Main ASCII -->
-
-        <g
-            transform="translate(180 105) scale(.43 .62)"
-        >
-
-            <text
-                x="0"
-                y="0"
-                class="ascii"
-            >
-
-                <tspan x="-10" y="-30">                                                 .:  .::::.                                                             </tspan>
-                <tspan x="-10" y="-21">                                                  .   .       .   ...-                                                         </tspan>
-                <tspan x="-10" y="-12">                                               :. .::                .:                                                        </tspan>
-                <tspan x="-10" y="-3">                                              :  -                                                                             </tspan>
-                <tspan x="-10" y="6">                                             :.::..         .                                                                  </tspan>
-                <tspan x="-10" y="15">                                            -.:. :      ..                                                                     </tspan>
-                <tspan x="-10" y="24">                                           --...:.   .            .. ..:...                                                    </tspan>
-                <tspan x="-10" y="33">                                          -=.-----:.-::.. .::-+==+***+====---.                                                 </tspan>
-                <tspan x="-10" y="42">                                         --:-# +**##%####+*+*%%%%%%%%#**+=====:                                                </tspan>
-                <tspan x="-10" y="51">                                         ==-%%*%@@@@@@%@@@@@@@@%%%%%%##*+==-=--:                                               </tspan>
-                <tspan x="-10" y="60">                                        :--%@@%@@@@@@@@@@@@@@@@%%%%%%##*+==-----:                                              </tspan>
-                <tspan x="-10" y="69">                                        .=#@@@@@@@@@@@@@@@@@@@@%%%%%%##*+=-------                                              </tspan>
-                <tspan x="-10" y="78">                                        .+@@@@@@@@@@@@@@@@@@@@%%%%%%%##*+=-------:                                             </tspan>
-                <tspan x="-10" y="87">                                       .:+@@@@@@@@@@@@@@@@@@@@%%%%%%###*+==-=----:.                                            </tspan>
-                <tspan x="-10" y="96">                                       .-*%@@@@@@@@@@@@@@@@@@@@%%%%%%##*+====----:.                                            </tspan>
-                <tspan x="-10" y="105">                                       :+#%@@@@@@@@@@@@@@@@@@@@@@@@%%##*++==--:::-:                                            </tspan>
-                <tspan x="-10" y="114">                                       -+#%@@@@@@@@@@@@@@@@@@@@@@@%%###*+++=-::::-:.                                           </tspan>
-                <tspan x="-10" y="123">                                       :=*%@@@@@@@@@@@@@@@@@@@@@@%%%%##****+=-:::--:                                           </tspan>
-                <tspan x="-10" y="132">                                        -+%@@@@@@@@%*#*#%@@@@@%%%##=:      :.:-::--:                                           </tspan>
-                <tspan x="-10" y="141">                                        -*@@@@*+=.    -=#%%%%%##*+=.     .:..  .---:                                           </tspan>
-                <tspan x="-10" y="150">                                        =*@@%*#%%#*+-..:-*#%@%%*=:      :: ..:..:--.                                           </tspan>
-                <tspan x="-10" y="159">                                        +*%@%%#*=: :    .-*@@@%*:     +=      ..:--.                                           </tspan>
-                <tspan x="-10" y="168">                                         #%@@%*-:%-   -.+%%@@@@#:    .#+  ..    .--:    .-                                     </tspan>
-                <tspan x="-10" y="177">                                     %@@%#%@@%#####*+--=*%%@@@@#:.  .:---........:-- :... .                                    </tspan>
-                <tspan x="-10" y="186">                                     :-%@@%@@@@@%%###***#@@@@@%#::.---=====----:.:--....:                                      </tspan>
-                <tspan x="-10" y="195">                                     +%@@@@@@@@@@@@@%%@@@@@@@@@#=::-=+*+++*+++=-::--..:.:.                                     </tspan>
-                <tspan x="-10" y="204">                                     *@@@#@@@@@@@@@@@@@@@@@@@@%%#=:-=+****+=++=-:---:  .: .                                    </tspan>
-                <tspan x="-10" y="213">                                     @%@%*@@@@@@@@@@@@@@@@@@@@@#*=-.:==+*+++=---:-=--   :.                                     </tspan>
-                <tspan x="-10" y="222">                                      %@##@@@@@@@@@@@@@@@@@@@%#*----.:=++++=--::--=.-   :.                                     </tspan>
-                <tspan x="-10" y="231">                                      @%%#@%@@@@@@@@@@@@@%--#+=.  ::..-=++=--:-::-:   ...                                      </tspan>
-                <tspan x="-10" y="240">                                       %%@@+@@@@@@@@@@@@@*:##+:   ....-=++=-:::---  :-..                                       </tspan>
-                <tspan x="-10" y="249">                                        @@@+@@@@@@@@@@@@@%%+###*. ..:-=+=+==:-:--- ::::                                        </tspan>
-                <tspan x="-10" y="258">                                         @@%#@@@@@@@@@@@@%++==*=-  .:=+====--::-:.  .                                          </tspan>
-                <tspan x="-10" y="267">                                            =%@@@@@@@@%#=--=-.++.    .-===---::..                                              </tspan>
-                <tspan x="-10" y="276">                                            :#%@@@@%****+**++#*-.:-: -  .:::::...                                              </tspan>
-                <tspan x="-10" y="285">                                            .+##@@@+-++#=-==:-..          ::.   .                                              </tspan>
-                <tspan x="-10" y="294">                                             :**#@%**= .=*****++=-.    :: ..                                                   </tspan>
-                <tspan x="-10" y="303">                                              +*-*%**%@%#*****+=......:-::.                                                    </tspan>
-                <tspan x="-10" y="312">                                               +:-+%#@@@%%%*=-....:..:::::                                                     </tspan>
-                <tspan x="-10" y="321">                                                ::+%%%%%%##+=:..-.:.......      :                                              </tspan>
-                <tspan x="-10" y="330">                                                 :##+*#%%%%%#+--==-:.::.       .:                                              </tspan>
-                <tspan x="-10" y="339">                                                #..---%%@@@@@@##**==-:.       ..:                                              </tspan>
-                <tspan x="-10" y="348">                                                %%.   +*%%#%%%##+==-..        ..::                                             </tspan>
-                <tspan x="-10" y="357">                                                 @%.  :-:==+++=+--.          ....:                                             </tspan>
-                <tspan x="-10" y="366">                                                 %%#=     ..:               . ...:                                             </tspan>
-                <tspan x="-10" y="375">                                                 %%@@#                          .: .                                           </tspan>
-                <tspan x="-10" y="384">                                                 %%@@@%-                        .  ..                                          </tspan>
-                <tspan x="-10" y="393">                                                +%@@@%@%%%%#-                                                                  </tspan>
-                <tspan x="-10" y="402">                                                ++%@@%@%%%%%%+=-:.                                                             </tspan>
-                <tspan x="-10" y="411">                                                + %%%@%%%%%%%#+=:.                                                             </tspan>
-                <tspan x="-10" y="420">                                                + :%%%%@%%%###*-..      .                                                      </tspan>
-                <tspan x="-10" y="429">                                               -*= -#%%%@%%%#*=::..    ...                                                     </tspan>
-                <tspan x="-10" y="438">                                               -##. -%%@%%%%##+*+--.  .::                                                      </tspan>
-                <tspan x="-10" y="447">                                               -##-  -%%%%%%%%#***=:  :-:.::                                                   </tspan>
-                <tspan x="-10" y="456">                                                +*=   :*%%%%%##*+=-  :--.+-.                                                   </tspan>
-                <tspan x="-10" y="465">                                                *+=+   .*####*++--:-:-=::::                                                    </tspan>
-                <tspan x="-10" y="474">                                                #+   -  .+****+++=--=-                                                         </tspan>
-                <tspan x="-10" y="483">                                                +    :=  .--=++++===      .                                                    </tspan>
-                <tspan x="-10" y="492">                                                =          ..::-==-       .                                                    </tspan>
-                <tspan x="-10" y="501">                                                +       :    .:-=+                                                             </tspan>
-                <tspan x="-10" y="510">                                                =     +=      -=+-                                                             </tspan>
-                <tspan x="-10" y="519">                                                    .--+-     :=*    .     .                                                   </tspan>
-                <tspan x="-10" y="528">                                                 -. -=+-+     .-**:+.     :=                                                   </tspan>
-                <tspan x="-10" y="537">                                                 :..-+#:=  .   .+*:       -                                                    </tspan>
-                <tspan x="-10" y="546">                                                 :+:=++* .     .+#      .-                                                     </tspan>
-                <tspan x="-10" y="555">                                                  +=-+=.+:.   . ++     .=:                                                     </tspan>
-                <tspan x="-10" y="564">                                                  *-=---=+.    #       +*                                                      </tspan>
-                <tspan x="-10" y="573">                                                  *:-+:==+ .  -       .+                                                       </tspan>
-                <tspan x="-10" y="582">                                                  *: +#+=-..:      ::=-.                                                       </tspan>
-                <tspan x="-10" y="591">                                                  =-:-*+:=-       -+*#-                                                        </tspan>
-                <tspan x="-10" y="600">                                                  : --+=:      --. -+*                                                         </tspan>
-
-            </text>
-
+  <!-- ============ LEFT: HOLOGRAM CHAMBER ============ -->
+  <rect x="28" y="28" width="372" height="504" rx="18" fill="#03141c" fill-opacity=".55"
+        stroke="#00f0ff" stroke-opacity=".38"/>
+  <g clip-path="url(#chamber)">
+    <!-- rotating HUD rings behind him -->
+    <g fill="none" stroke="#00f0ff" opacity=".34">
+      <circle cx="214" cy="264" r="152" stroke-dasharray="3 14">
+        <animateTransform attributeName="transform" type="rotate" from="0 214 264" to="360 214 264"
+                          dur="22s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="214" cy="264" r="122" stroke="#ff007f" stroke-dasharray="40 26" opacity=".55">
+        <animateTransform attributeName="transform" type="rotate" from="360 214 264" to="0 214 264"
+                          dur="16s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <g clip-path="url(#reveal)">
+      <g>
+        <animateTransform attributeName="transform" type="translate"
+          values="0 0;0 -7;0 0" dur="3.2s" repeatCount="indefinite"/>
+        <!-- RGB-split ghosts, only visible in the glitch instants -->
+        <use href="#portrait" color="#ff007f" opacity="0" transform="translate(7 0)">
+          <animate attributeName="opacity" values="0;0;.8;0;.65;0;0;.9;0;.7;0;.85;0;0"
+                   keyTimes="0;.28;.295;.31;.325;.34;.58;.595;.61;.625;.64;.86;.875;1" dur="7s" repeatCount="indefinite"/>
+        </use>
+        <use href="#portrait" color="#00f0ff" opacity="0" transform="translate(-7 0)">
+          <animate attributeName="opacity" values="0;0;.75;0;.6;0;0;.85;0;.65;0;.8;0;0"
+                   keyTimes="0;.28;.295;.31;.325;.34;.58;.595;.61;.625;.64;.86;.875;1" dur="7s" repeatCount="indefinite"/>
+        </use>
+        <!-- main hologram, gently flickering -->
+        <use href="#portrait" color="#35e6ff" opacity=".96" filter="url(#glow)">
+          <animate attributeName="opacity" values=".9;1;.8;1;.95;.86;1"
+                   dur="1.4s" repeatCount="indefinite"/>
+        </use>
+        <!-- one horizontal slice that jumps sideways during the glitch -->
+        <g clip-path="url(#slice)" opacity="0">
+          <animate attributeName="opacity" values="0;0;1;0;1;0;0;1;0;1;0;1;0;0"
+                   keyTimes="0;.28;.295;.31;.325;.34;.58;.595;.61;.625;.64;.86;.875;1" dur="7s" repeatCount="indefinite"/>
+          <animateTransform attributeName="transform" type="translate"
+            values="0 0;0 0;15 0;-11 0;9 0;0 0;0 0;-17 0;12 0;-8 0;0 0;19 0;0 0;0 0"
+            keyTimes="0;.28;.295;.31;.325;.34;.58;.595;.61;.625;.64;.86;.875;1" dur="7s" repeatCount="indefinite"/>
+          <use href="#portrait" color="#bffcff"/>
         </g>
-
+      </g>
     </g>
-
-
-    <!-- =========================================================
-         ASCII SECOND GHOST
-         ========================================================= -->
-
-    <g
-        clip-path="url(#asciiClip)"
-        opacity=".035"
-        transform="translate(4 0)"
-        filter="url(#holoGlow)"
-    >
-
-        <g transform="translate(180 105) scale(.43 .62)">
-
-            <text
-                x="0"
-                y="0"
-                class="ascii"
-                fill="#ff007f"
-            >
-
-                <tspan x="-10" y="42">                                         --:-# +**##%####+*+*%%%%%%%%#**+=====: </tspan>
-                <tspan x="-10" y="51">                                         ==-%%*%@@@@@@%@@@@@@@@%%%%%%##*+==-=--: </tspan>
-                <tspan x="-10" y="60">                                        :--%@@%@@@@@@@@@@@@@@@@%%%%%%##*+==-----: </tspan>
-                <tspan x="-10" y="69">                                        .=#@@@@@@@@@@@@@@@@@@@@%%%%%%##*+=------- </tspan>
-                <tspan x="-10" y="78">                                        .+@@@@@@@@@@@@@@@@@@@@%%%%%%%##*+=-------: </tspan>
-                <tspan x="-10" y="87">                                       .:+@@@@@@@@@@@@@@@@@@@@%%%%%%###*+==-=----:. </tspan>
-
-            </text>
-
-        </g>
-
-    </g>
-
-
-    <!-- =========================================================
-         HOLOGRAM SCANLINES
-         ========================================================= -->
-
-    <rect
-        x="40"
-        y="48"
-        width="1100"
-        height="470"
-        rx="15"
-        fill="url(#scanlines)"
-        opacity=".55"
-        clip-path="url(#contentClip)"
-    />
-
-
-    <!-- Moving scan -->
-
-    <rect
-        x="40"
-        y="-70"
-        width="1100"
-        height="65"
-        fill="url(#scanGradient)"
-        opacity=".7"
-    >
-
-        <animate
-            attributeName="y"
-            values="-70;560;-70"
-            dur="8s"
-            repeatCount="indefinite"
-        />
-
+    <rect x="28" y="28" width="372" height="504" fill="url(#scan)"/>
+    <!-- scanning beam that prints him, synced with the reveal -->
+    <rect x="28" y="470" width="372" height="62" fill="url(#beam)" opacity="0">
+      <animate attributeName="y" values="-34;470;470;470;-34" keyTimes="0;.12;.86;.93;1"
+               dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.12;.17;.93;1"
+               dur="7s" repeatCount="indefinite"/>
     </rect>
-
-
-    <!-- =========================================================
-         FOREGROUND TERMINAL PANEL
-         ========================================================= -->
-
-    <!-- This is intentionally transparent.
-         ASCII remains visible behind the information. -->
-
-    <rect
-        x="42"
-        y="48"
-        width="1096"
-        height="466"
-        rx="14"
-        fill="#02060a"
-        fill-opacity=".47"
-        stroke="#00f0ff"
-        stroke-opacity=".07"
-        stroke-width="1"
-    />
-
-
-    <!-- =========================================================
-         PROFILE HEADER
-         ========================================================= -->
-
-    <g clip-path="url(#contentClip)">
-
-        <text
-            x="64"
-            y="83"
-            fill="#00f0ff"
-            font-size="21"
-            font-weight="bold"
-            filter="url(#textGlow)"
-        >
-            Daniel Lucena
-        </text>
-
-
-        <text
-            x="64"
-            y="103"
-            class="tiny"
-        >
-            SOFTWARE ENGINEER // BUILDER
-        </text>
-
-
-        <circle
-            cx="1080"
-            cy="76"
-            r="4"
-            fill="#39ff14"
-        >
-
-            <animate
-                attributeName="opacity"
-                values="1;.25;1;.55;1"
-                dur="2.2s"
-                repeatCount="indefinite"
-            />
-
-        </circle>
-
-
-        <text
-            x="1096"
-            y="80"
-            text-anchor="start"
-            class="tiny"
-        >
-            ACTIVE
-        </text>
-
-    </g>
-
-
-    <!-- =========================================================
-         THREE COLUMN GRID
-         ========================================================= -->
-
-    <g clip-path="url(#contentClip)">
-
-        <!-- Vertical separators -->
-
-        <line
-            x1="390"
-            y1="122"
-            x2="390"
-            y2="475"
-            stroke="#00f0ff"
-            stroke-width="1"
-            opacity=".06"
-        />
-
-        <line
-            x1="770"
-            y1="122"
-            x2="770"
-            y2="475"
-            stroke="#00f0ff"
-            stroke-width="1"
-            opacity=".06"
-        />
-
-
-        <!-- =====================================================
-             COLUMN 1
-             PROFILE
-             ===================================================== -->
-
-        <text
-            x="64"
-            y="135"
-            class="section"
-        >
-            // PROFILE
-        </text>
-
-
-        <text x="64" y="160">
-            <tspan class="label">Função</tspan>
-        </text>
-
-        <text x="64" y="178" class="data">
-            Software &amp; Developer
-        </text>
-
-
-        <text x="64" y="207">
-            <tspan class="label">Idade</tspan>
-        </text>
-
-        <text x="64" y="225" class="data">
-            26
-        </text>
-
-
-        <text x="64" y="254">
-            <tspan class="label">Status</tspan>
-        </text>
-
-        <text x="64" y="272" class="data">
-            Fazendo • Lendo •
-        </text>
-
-        <text x="64" y="288" class="data">
-            Aprendendo
-        </text>
-
-
-        <text x="64" y="317">
-            <tspan class="label">IDE</tspan>
-        </text>
-
-        <text x="64" y="335" class="data">
-            VS Code • IntelliJ
-        </text>
-
-
-        <text x="64" y="365">
-            <tspan class="label">Mindset</tspan>
-        </text>
-
-        <text x="64" y="383" class="data">
-            Build • Learn • Improve
-        </text>
-
-
-        <text
-            x="64"
-            y="420"
-            class="tiny"
-        >
-            CURRENT_MODE
-        </text>
-
-        <text
-            x="64"
-            y="442"
-            class="cyan"
-            font-size="11"
-        >
-            LEARNING / BUILDING
-        </text>
-
-
-        <!-- =====================================================
-             COLUMN 2
-             AI + FRONTEND
-             ===================================================== -->
-
-        <text
-            x="420"
-            y="135"
-            class="section"
-        >
-            // DEVELOPMENT
-        </text>
-
-
-        <text x="420" y="160">
-            <tspan class="label">AI</tspan>
-        </text>
-
-        <text x="420" y="178" class="data">
-            LangChain • OpenAI
-        </text>
-
-        <text x="420" y="194" class="data">
-            LLMs • AI Integration
-        </text>
-
-
-        <text x="420" y="223">
-            <tspan class="label">Frontend</tspan>
-        </text>
-
-        <text x="420" y="241" class="data">
-            React • Next.js
-        </text>
-
-        <text x="420" y="257" class="data">
-            Tailwind • HTML/CSS
-        </text>
-
-
-        <text x="420" y="286">
-            <tspan class="label">Languages</tspan>
-        </text>
-
-        <text x="420" y="304" class="data">
-            Java • JavaScript
-        </text>
-
-        <text x="420" y="320" class="data">
-            TypeScript
-        </text>
-
-
-        <text x="420" y="349">
-            <tspan class="label">Architecture</tspan>
-        </text>
-
-        <text x="420" y="367" class="data">
-            REST • APIs
-        </text>
-
-        <text x="420" y="383" class="data">
-            Modular Systems
-        </text>
-
-
-        <text
-            x="420"
-            y="420"
-            class="tiny"
-        >
-            DEVELOPMENT_STACK
-        </text>
-
-        <text
-            x="420"
-            y="442"
-            class="cyan"
-            font-size="11"
-        >
-            FULL STACK + AI
-        </text>
-
-
-        <!-- =====================================================
-             COLUMN 3
-             BACKEND + DATABASE + CONTACT
-             ===================================================== -->
-
-        <text
-            x="800"
-            y="135"
-            class="section"
-        >
-            // STACK
-        </text>
-
-
-        <text x="800" y="160">
-            <tspan class="label">Backend</tspan>
-        </text>
-
-        <text x="800" y="178" class="data">
-            Java • Node.js
-        </text>
-
-        <text x="800" y="194" class="data">
-            Express
-        </text>
-
-
-        <text x="800" y="223">
-            <tspan class="label">Database</tspan>
-        </text>
-
-        <text x="800" y="241" class="data">
-            PostgreSQL
-        </text>
-
-        <text x="800" y="257" class="data">
-            MongoDB
-        </text>
-
-
-        <text x="800" y="286">
-            <tspan class="label">Workflow</tspan>
-        </text>
-
-        <text x="800" y="304" class="data">
-            Git • VS Code
-        </text>
-
-        <text x="800" y="320" class="data">
-            IntelliJ
-        </text>
-
-
-        <text x="800" y="349">
-            <tspan class="label">Focus</tspan>
-        </text>
-
-        <text x="800" y="367" class="data">
-            Software Engineering
-        </text>
-
-        <text x="800" y="383" class="data">
-            AI • Backend • Web
-        </text>
-
-
-        <text
-            x="800"
-            y="420"
-            class="tiny"
-        >
-            CONTACT
-        </text>
-
-        <text
-            x="800"
-            y="442"
-            class="data"
-        >
-            lutechdan@gmail.com
-        </text>
-
-
-        <!-- =====================================================
-             BOTTOM STATUS
-             ===================================================== -->
-
-        <line
-            x1="64"
-            y1="468"
-            x2="1110"
-            y2="468"
-            stroke="#00f0ff"
-            stroke-width="1"
-            opacity=".07"
-        />
-
-
-        <text
-            x="64"
-            y="491"
-            class="tiny"
-        >
-            SYSTEM_CAPABILITIES
-        </text>
-
-
-        <rect
-            x="205"
-            y="486"
-            width="350"
-            height="3"
-            rx="2"
-            fill="#111827"
-        />
-
-        <rect
-            x="205"
-            y="486"
-            width="265"
-            height="3"
-            rx="2"
-            fill="#00f0ff"
-            opacity=".55"
-        >
-
-            <animate
-                attributeName="width"
-                values="230;290;255;280;230"
-                dur="4s"
-                repeatCount="indefinite"
-            />
-
-            <animate
-                attributeName="opacity"
-                values=".35;.7;.45;.6;.35"
-                dur="3.5s"
-                repeatCount="indefinite"
-            />
-
-        </rect>
-
-
-        <text
-            x="1110"
-            y="491"
-            text-anchor="end"
-            class="tiny"
-        >
-            SYSTEM // READY
-        </text>
-
-    </g>
-
-
-    <!-- =========================================================
-         GLITCH BARS
-         ========================================================= -->
-
-    <g
-        clip-path="url(#contentClip)"
-        opacity="0"
-    >
-
-        <rect
-            x="60"
-            y="150"
-            width="180"
-            height="1"
-            fill="#ff007f"
-        />
-
-        <rect
-            x="680"
-            y="330"
-            width="230"
-            height="1"
-            fill="#00f0ff"
-        />
-
-        <animate
-            attributeName="opacity"
-            values="0;0;.12;0;.04;0"
-            dur="5.5s"
-            repeatCount="indefinite"
-        />
-
-    </g>
-
-
-    <!-- =========================================================
-         FLOATING PARTICLES
-         ========================================================= -->
-
-    <g
-        fill="#00f0ff"
-        filter="url(#particleGlow)"
-    >
-
-        <circle
-            cx="55"
-            cy="115"
-            r="1"
-            opacity=".35"
-        >
-
-            <animate
-                attributeName="cy"
-                values="115;105;115"
-                dur="4s"
-                repeatCount="indefinite"
-            />
-
-        </circle>
-
-
-        <circle
-            cx="1120"
-            cy="125"
-            r=".8"
-            opacity=".25"
-        >
-
-            <animate
-                attributeName="cy"
-                values="125;140;125"
-                dur="5s"
-                repeatCount="indefinite"
-            />
-
-        </circle>
-
-
-        <circle
-            cx="65"
-            cy="450"
-            r=".8"
-            opacity=".25"
-        >
-
-            <animate
-                attributeName="cx"
-                values="65;80;65"
-                dur="3.5s"
-                repeatCount="indefinite"
-            />
-
-        </circle>
-
-
-        <circle
-            cx="1100"
-            cy="450"
-            r="1"
-            opacity=".2"
-        >
-
-            <animate
-                attributeName="cy"
-                values="450;435;450"
-                dur="4.5s"
-                repeatCount="indefinite"
-            />
-
-        </circle>
-
-    </g>
-
-
-    <!-- =========================================================
-         CORNER HUD MARKERS
-         ========================================================= -->
-
-    <g
-        fill="none"
-        stroke="#00f0ff"
-        stroke-width="1"
-        opacity=".35"
-    >
-
-        <path d="M25 80 V58 H47"/>
-        <path d="M1155 80 V58 H1133"/>
-
-        <path d="M25 480 V502 H47"/>
-        <path d="M1155 480 V502 H1133"/>
-
-    </g>
-
-
-    <!-- =========================================================
-         GLOBAL SCAN
-         ========================================================= -->
-
-    <rect
-        x="12"
-        y="0"
-        width="1156"
-        height="2"
-        fill="#00f0ff"
-        opacity=".035"
-    >
-
-        <animate
-            attributeName="y"
-            values="0;560;0"
-            dur="11s"
-            repeatCount="indefinite"
-        />
-
+    <!-- projector base -->
+    <ellipse cx="214" cy="490" rx="132" ry="13" fill="none" stroke="#00f0ff" stroke-opacity=".55">
+      <animate attributeName="stroke-opacity" values=".3;.75;.3" dur="3s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="214" cy="490" rx="86" ry="8" fill="#00f0ff" fill-opacity=".10">
+      <animate attributeName="fill-opacity" values=".05;.16;.05" dur="3s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  <g fill="none" stroke="#00f0ff" stroke-width="1.6" opacity=".65">
+    <path d="M28 66 V42 a14 14 0 0 1 14-14 H66"/><path d="M362 28 H386 a14 14 0 0 1 14 14 V66"/>
+    <path d="M400 494 V518 a14 14 0 0 1-14 14 H362"/><path d="M66 532 H42 a14 14 0 0 1-14-14 V494"/>
+  </g>
+  <circle cx="52" cy="52" r="4" fill="#39ff14">
+    <animate attributeName="opacity" values="1;.25;1;.55;1" dur="2.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="64" y="56" class="tiny">HOLOGRAM // DL-26</text>
+  <text x="376" y="56" text-anchor="end" class="tiny">ONLINE</text>
+  <text x="214" y="520" text-anchor="middle" class="tiny">IDENTITY // ASCII_PROFILE</text>
+
+  <!-- ============ RIGHT: WHO HE IS ============ -->
+  <g opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.02;1" dur="1s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="-16 0;-16 0;0 0" keyTimes="0;0.02;1" dur="1s" fill="freeze"/>
+    <text x="436" y="56" class="tiny">// SYSTEM_PROFILE</text>
+    <rect x="1046" y="40" width="106" height="24" rx="12" fill="#39ff14" fill-opacity=".08"
+          stroke="#39ff14" stroke-opacity=".45"/>
+    <circle cx="1064" cy="52" r="3.5" fill="#39ff14">
+      <animate attributeName="opacity" values="1;.25;1" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="1076" y="56" font-size="10" letter-spacing="2.4" fill="#39ff14">ACTIVE</text>
+
+    <text x="434" y="116" font-size="45" font-weight="bold" letter-spacing="1"
+          fill="#f8fafc" filter="url(#soft)">DANIEL LUCENA</text>
+    <rect x="818" y="86" width="13" height="30" fill="#00f0ff">
+      <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.5;.95;1"
+               dur=".7s" repeatCount="indefinite"/>
     </rect>
+    <text x="436" y="148" font-size="16.5" letter-spacing="3.4" class="cyan">DESENVOLVEDOR DE SOFTWARES</text>
+    <text x="436" y="174" font-size="13" fill="#94a3b8">26 anos&#160;&#160;•&#160;&#160;Fazendo, lendo e aprendendo&#160;&#160;•&#160;&#160;Full Stack + AI</text>
+    <rect x="436" y="190" width="716" height="2" fill="url(#rule)"/>
+  </g>
 
+  <!-- ============ RIGHT: WHAT HE DOES (4 blocks, nothing repeated) ============ -->
+  
+  <g opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.14;1" dur="1s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="-16 0;-16 0;0 0" keyTimes="0;0.14;1" dur="1s" fill="freeze"/>
+    <rect x="436" y="208" width="348" height="118" rx="14" class="card"/>
+    <rect x="436" y="226" width="3" height="82" rx="1.5" fill="#ff007f" opacity=".85"/>
+    <text x="462" y="242" class="section" fill="#ff007f">// BACKEND &amp; DADOS</text>
+    <text x="462" y="266" class="main">Node.js • Express • Java</text><text x="462" y="293" class="main">PostgreSQL • MongoDB</text><text x="462" y="320" class="sub">APIs REST • Sistemas modulares</text>
+  </g>
+  
+  <g opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.24;1" dur="1s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="-16 0;-16 0;0 0" keyTimes="0;0.24;1" dur="1s" fill="freeze"/>
+    <rect x="804" y="208" width="348" height="118" rx="14" class="card"/>
+    <rect x="804" y="226" width="3" height="82" rx="1.5" fill="#00f0ff" opacity=".85"/>
+    <text x="830" y="242" class="section" fill="#00f0ff">// FRONTEND &amp; IA</text>
+    <text x="830" y="266" class="main">React • Next.js • Tailwind</text><text x="830" y="293" class="main">HTML • CSS</text><text x="830" y="320" class="sub">LangChain • OpenAI • LLMs</text>
+  </g>
+  
+  <g opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.34;1" dur="1s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="-16 0;-16 0;0 0" keyTimes="0;0.34;1" dur="1s" fill="freeze"/>
+    <rect x="436" y="342" width="348" height="118" rx="14" class="card"/>
+    <rect x="436" y="360" width="3" height="82" rx="1.5" fill="#00f0ff" opacity=".85"/>
+    <text x="462" y="376" class="section" fill="#00f0ff">// LINGUAGENS</text>
+    <text x="462" y="400" class="main">JavaScript • TypeScript</text><text x="462" y="427" class="main">Java</text><text x="462" y="454" class="sub">Foco: backend, web e AI</text>
+  </g>
+  
+  <g opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.44;1" dur="1s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="-16 0;-16 0;0 0" keyTimes="0;0.44;1" dur="1s" fill="freeze"/>
+    <rect x="804" y="342" width="348" height="118" rx="14" class="card"/>
+    <rect x="804" y="360" width="3" height="82" rx="1.5" fill="#ff007f" opacity=".85"/>
+    <text x="830" y="376" class="section" fill="#ff007f">// FERRAMENTAS</text>
+    <text x="830" y="400" class="main">Git • VS Code • IntelliJ</text><text x="830" y="427" class="main">Software Engineering</text><text x="830" y="454" class="sub">Build • Learn • Improve</text>
+  </g>
 
-    <!-- =========================================================
-         MICRO FLICKER
-         ========================================================= -->
-
-    <rect
-        x="0"
-        y="0"
-        width="1180"
-        height="560"
-        fill="#00f0ff"
-        opacity="0"
-    >
-
-        <animate
-            attributeName="opacity"
-            values="0;0;.018;0;.008;0;0"
-            dur="8s"
-            repeatCount="indefinite"
-        />
-
+  <!-- ============ RIGHT: CONTACT / STATUS ============ -->
+  <g opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.54;1" dur="1s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="-16 0;-16 0;0 0" keyTimes="0;0.54;1" dur="1s" fill="freeze"/>
+    <rect x="436" y="476" width="716" height="56" rx="14" class="card"/>
+    <text x="462" y="499" class="tiny">CONTATO</text>
+    <text x="462" y="521" font-size="16" font-weight="600" class="cyan">lutechdan@gmail.com</text>
+    <text x="1126" y="499" text-anchor="end" class="tiny">SYSTEM // READY</text>
+    <rect x="876" y="510" width="250" height="4" rx="2" fill="#111827"/>
+    <rect x="876" y="510" width="190" height="4" rx="2" fill="#00f0ff" opacity=".7">
+      <animate attributeName="width" values="165;215;185;205;165" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".45;.85;.55;.75;.45" dur="3.5s" repeatCount="indefinite"/>
     </rect>
-
-
-    <!-- =========================================================
-         FOOTER DECORATION
-         ========================================================= -->
-
-    <g opacity=".3">
-
-        <rect
-            x="1020"
-            y="535"
-            width="4"
-            height="1"
-            fill="#00f0ff"
-        />
-
-        <rect
-            x="1030"
-            y="535"
-            width="18"
-            height="1"
-            fill="#00f0ff"
-        />
-
-        <rect
-            x="1054"
-            y="535"
-            width="5"
-            height="1"
-            fill="#00f0ff"
-        />
-
-    </g>
-
+  </g>
 </svg>
